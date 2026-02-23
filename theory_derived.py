@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+
 from theory_const import (
     Scales,
     Notes,
@@ -10,7 +11,7 @@ from theory_const import (
     ChordTypes,
 )
 
-# Scale | Mode | Chord  - classes live here
+# Getting a particular Chord | Scale | Mode notes. Name formatting
 
 
 @dataclass
@@ -23,7 +24,7 @@ class Scale:
         return self.scale.value
 
     @property
-    def notes(self) -> list[str]:
+    def notes(self) -> list[Notes]:
         notes = []
         for interval in self.intervals:
             note = (self.tonic.value + interval) % 12
@@ -58,7 +59,7 @@ class Mode:
         return self.mode.value
 
     @property
-    def notes(self) -> list[str]:
+    def notes(self) -> list[Notes]:
         notes = []
         for interval in self.intervals:
             note = (self.tonic.value + interval) % 12
@@ -84,7 +85,7 @@ class Chord:
         return self.chord_type.value
 
     @property
-    def notes(self) -> list[int]:
+    def notes(self) -> list[Notes]:
         notes = []
         root_value = self.root.value
         for interval in self.intervals:
@@ -99,3 +100,9 @@ class Chord:
     def __str__(self):
         notes = ", ".join(notation[n] for n in self.notes)
         return f"{self.name}: [{notes}]"
+
+
+if __name__ == "__main__":
+    test = Chord(Notes.A, ChordTypes.AUG)
+    print(test.notes)
+    print(test)

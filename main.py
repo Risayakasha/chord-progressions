@@ -1,5 +1,4 @@
 from theory_derived import Notes, Scales, Scale
-import random as r
 from dataclasses import dataclass
 from progression_brains import ProgressionBrainz as PB
 from strudel_interpreter import StrudelInterpreter

@@ -89,14 +89,6 @@ class Scales(Enum):
     WHOLETONE = [0, 2, 4, 6, 8, 10]
     CHROMATIC = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
 
-    # IONIAN = [0, 2, 4, 5, 7, 9, 11]
-    # DORIAN = [0, 2, 3, 5, 7, 9, 10]
-    # PHRYGIAN = [0, 1, 3, 5, 7, 8, 10]
-    # LYDIAN = [0, 2, 4, 6, 7, 9, 11]
-    # MYXOLYDIAN = [0, 2, 4, 5, 7, 9, 10]
-    # AEOLIAN = [0, 2, 3, 5, 7, 8, 10]
-    # LOCRIAN = [0, 1, 3, 5, 6, 8, 10]
-
 
 scales_names = {
     Scales.MAJOR: "Major Scale",
@@ -111,13 +103,6 @@ scales_names = {
     Scales.DIMINISHED_H_W: "Diminished H/W Scale",
     Scales.WHOLETONE: "Wholetone Scale",
     Scales.CHROMATIC: "Chromatic Scale",
-    # Scales.IONIAN: "Ionian",
-    # Scales.DORIAN: "Dorian",
-    # Scales.PHRYGIAN: "Phrygian",
-    # Scales.LYDIAN: "Lydian",
-    # Scales.MYXOLYDIAN: "Myxolydian",
-    # Scales.AEOLIAN: "Aeloian",
-    # Scales.LOCRIAN: "Locrian",
 }
 
 
