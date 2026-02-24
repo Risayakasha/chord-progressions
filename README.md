@@ -1,9 +1,9 @@
 # musical-generator
 
 ## What's this?
-
-### This is not AI
-The generation is algorithmic
+>[!NOTE]
+>This is not AI
+>The generation is algorithmic
 
 In this project i'm learning to code through exploration of generative art, more preciesly generative music.
 
