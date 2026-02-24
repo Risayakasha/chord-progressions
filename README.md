@@ -1,21 +1,26 @@
 # musical-generator
 
 ## What's this?
+
 >[!NOTE]
->This is not AI
+>This is not AI.
 >The generation is algorithmic
 
-In this project i'm learning to code through exploration of generative art, more preciesly generative music.
+In this project i'm learning to code through exploration of generative art, more precisely generative music.
 
 For now it's just a chord progression generator.
 The output is formated for [Strudel.cc](https://strudel.cc/) notation, so you can copy-paste it to enjoy the beauty of algorithmically picked chords!
+
+>G SUS2, D DIM, C MAJ9, G MIN7
+>note("<[g3, a3, d3] [d3, f3, g#3] [c3, e3, g3, b3, d4] [g3, a#3, d3, f3]>").sound("piano")
 
 ## Features
 
 ### Chord choise
 
 It's not completely random:
-The cord get evaluated based on a few basic musical "rules". The chord that pass more rules get bigger score - thus are more likely to be picked.
+Each candidate chord is evaluated using a set of weighted musical rules.
+The more rules a chord satisfies, the higher its score — and the more likely it is to be selected.
 
 The **spice** comes from borrowed chords (i.e. chord not from original scale you chose).
 That allows for "wrong" chords to appear with some chance.
@@ -29,7 +34,7 @@ For now you have to copy-paste the output by hands :(
 
 ## How to use it
 ### You just need python
-#### hurray or boohoo is for you to deside
+#### hurray or boohoo is for you to decide
 
 Open *main.py* inside the root directory and run the code, generated progression is printed in the terminal. no UI for now :(
 
@@ -44,8 +49,8 @@ I've put some frowning smilies in here, but they are temporary.
 The project is at a very early stage
 
 ### I intend to add more features:
-* Generating rythm
+* Generating rhythm
 * Generating melody
 * Some more complex musical "rules"
 * UI and the ability to play the music without leaving an app
-* Put lables onto things, so you can actually learn some music theory while using it!
+* Put labels onto things, so you can actually learn some music theory while using it!
