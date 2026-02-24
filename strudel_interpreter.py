@@ -4,6 +4,7 @@ from theory_derived import Chord, Notes, ChordTypes
 # Interpreter for Strudel.cc can be found here
 
 
+# Just some vocabulary for the formatter
 class Vocab(str, Enum):
     C = 0
     Cs = 1
@@ -37,13 +38,8 @@ strud = {
 
 class StrudelInterpreter:
 
-    def progression(self, progression: list[Chord]) -> list[str]:
-        prog = []
-        for chord in progression:
-            prog.append(self.chord(chord))
-        return self.format_progression(prog, False)
-
-    def chord(self, chord: Chord) -> str:
+    # This assigns the octaves to the notes. Necessary no escape unpleasant mush of sound with extended chords :)
+    def chord(self, chord: Chord) -> list[Notes]:
         notes = []
         for i in chord.intervals:
             octave = "4" if i >= 12 else "3"
@@ -51,6 +47,7 @@ class StrudelInterpreter:
             notes.append(strud[Vocab[note.name]] + octave)
         return notes
 
+    # This builds Strudel notation from the progression, there's an option below to make the chords be strumed
     def format_progression(self, progression: list, strum: bool):
         prog = []
 
@@ -66,6 +63,13 @@ class StrudelInterpreter:
 
         strud_prog = " ".join(prog)
         return f'note("<{strud_prog}>").sound("piano")'
+
+    def progression(self, progression: list[Chord]) -> str:
+        prog = []
+        for chord in progression:
+            prog.append(self.chord(chord))
+        # You can set strum to True if want
+        return self.format_progression(prog, False)
 
 
 if __name__ == "__main__":

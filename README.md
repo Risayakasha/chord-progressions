@@ -1,0 +1,51 @@
+# musical-generator
+
+## What's this?
+
+### This is not AI
+The generation is algorithmic
+
+In this project i'm learning to code through exploration of generative art, more preciesly generative music.
+
+For now it's just a chord progression generator.
+The output is formated for [Strudel.cc](https://strudel.cc/) notation, so you can copy-paste it to enjoy the beauty of algorithmically picked chords!
+
+## Features
+
+### Chord choise
+
+It's not completely random:
+The cord get evaluated based on a few basic musical "rules". The chord that pass more rules get bigger score - thus are more likely to be picked.
+
+The **spice** comes from borrowed chords (i.e. chord not from original scale you chose).
+That allows for "wrong" chords to appear with some chance.
+
+You can read a bit more about the "rules" inside *filters.py*
+
+### Plug and play
+
+I decided to use [Strudel.cc](https://strudel.cc/) for hearing out those bytes.
+For now you have to copy-paste the output by hands :(
+
+## How to use it
+### You just need python
+#### hurray or boohoo is for you to deside
+
+Open *main.py* inside the root directory and run the code, generated progression is printed in the terminal. no UI for now :(
+
+### Configuration
+
+You can change the [Key](https://en.wikipedia.org/wiki/Key_(music)) of the progression inside *main.py* 
+And play around with filter weights inside *filters.py*, that will affect the probabilities of the chords to appear.
+
+## Plans
+
+I've put some frowning smilies in here, but they are temporary. 
+The project is at a very early stage
+
+### I intend to add more features:
+* Generating rythm
+* Generating melody
+* Some more complex musical "rules"
+* UI and the ability to play the music without leaving an app
+* Put lables onto things, so you can actually learn some music theory while using it!

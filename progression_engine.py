@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from theory_derived import Chord, Scale, Notes, Scales, ChordTypes
-import musical_filters
+import filters
 import random as r
 
 # The Brain of the Generator.
@@ -24,14 +24,14 @@ class ProgressionBrainz:
     pool = ChordPool().pool
 
     # Picking the chord based on weighted probability
-    def chord_choice(self, prev_chord: Chord) -> Chord:
+    def chord_choice(self, prev_chord: Chord | None = None) -> Chord:
 
         # Send each chord from the chord pool + context for filtering and evaluation. Collect chord-score pairs.
         scores = [
             (
                 chord,
-                musical_filters.score_chord(
-                    musical_filters.Context(
+                filters.score_chord(
+                    filters.Context(
                         scale=self.scale, chord=chord, prev_chord=prev_chord
                     )
                 ),
@@ -46,15 +46,10 @@ class ProgressionBrainz:
         chord = r.choices([(chord, p) for chord, p in scores], weights=weights, k=1)[0]
 
         # Bug checking print statement
-        print(f"{chord[0].name} has {chord[1]}")
+        # print(f"{chord[0].name} has {chord[1]}")
         return chord[0]
 
 
 if __name__ == "__main__":
     p = ProgressionBrainz(Scale(Notes.C, Scales.MAJOR))
     p.chord_choice
-    # p.pass_filters
-    # p.degree(Chord(Notes.A, ChordTypes.MAJ))
-    # p.chord_choice
-    # print(p.comm_note(p.chord_choice))
-    # print(p.filters[IN_KEY].)
